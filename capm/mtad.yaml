@@ -1,0 +1,32 @@
+_schema-version: 3.3.0
+ID: capm
+version: 1.0.0
+modules:
+  - name: capm-srv
+    type: nodejs
+    path: gen/srv
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: capm-destination
+      - name: capm-db
+  - name: capm-db-deployer
+    type: nodejs
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: capm-db
+resources:
+  - name: capm-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+  - name: capm-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared

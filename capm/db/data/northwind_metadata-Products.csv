@@ -1,0 +1,6 @@
+ProductID,ProductName,SupplierID,CategoryID,UnitPrice,UnitsInStock,Discontinued
+1,Chai,1,1,18.00,39,0
+2,Chang,1,1,19.00,17,0
+3,Aniseed Syrup,1,2,10.00,13,0
+4,Chef Anton's Cajun Seasoning,2,2,22.00,53,0
+5,Chef Anton's Gumbo Mix,2,2,21.35,0,0

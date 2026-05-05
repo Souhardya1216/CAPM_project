@@ -1,0 +1,2235 @@
+{
+  "namespace": "my.bookshop",
+  "definitions": {
+    "my.bookshop.Books": {
+      "kind": "entity",
+      "includes": [
+        "managed"
+      ],
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "title": {
+          "type": "cds.String"
+        },
+        "stock": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "my.bookshop.Orders": {
+      "kind": "entity",
+      "includes": [
+        "cuid",
+        "managed"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "book": {
+          "type": "cds.Association",
+          "target": "my.bookshop.Books",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "BookService": {
+      "@source": "srv/service.cds",
+      "kind": "service"
+    },
+    "BookService.Books": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "my.bookshop.Books"
+          ]
+        }
+      },
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "ID": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "title": {
+          "type": "cds.String"
+        },
+        "stock": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "BookService.Orders": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "my.bookshop.Orders"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "book": {
+          "type": "cds.Association",
+          "target": "BookService.Books",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "BookService.orderSubmit": {
+      "kind": "action",
+      "params": {
+        "bookID": {
+          "type": "cds.Integer"
+        },
+        "quantity": {
+          "type": "cds.Integer"
+        }
+      },
+      "returns": {
+        "elements": {
+          "message": {
+            "type": "cds.String"
+          }
+        }
+      }
+    },
+    "cds.outbox.Messages": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "timestamp": {
+          "type": "cds.Timestamp"
+        },
+        "target": {
+          "type": "cds.String"
+        },
+        "msg": {
+          "type": "cds.LargeString"
+        },
+        "attempts": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "partition": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "lastError": {
+          "type": "cds.LargeString"
+        },
+        "lastAttemptTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 23
+        },
+        "task": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "appid": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    },
+    "NorthwindModel.Category_Sales_for_1997": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CategoryName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "CategorySales": {
+          "type": "cds.Decimal"
+        }
+      }
+    },
+    "NorthwindModel.Product_Sales_for_1997": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CategoryName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "ProductSales": {
+          "type": "cds.Decimal"
+        }
+      }
+    },
+    "northwind_metadata": {
+      "@source": "srv/external/northwind_metadata.csn",
+      "kind": "service",
+      "@cds.external": true
+    },
+    "northwind_metadata.Categories": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CategoryID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "CategoryName": {
+          "type": "cds.String"
+        },
+        "Description": {
+          "type": "cds.String"
+        },
+        "Picture": {
+          "type": "cds.LargeBinary"
+        },
+        "Products": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "northwind_metadata.Products",
+          "keys": []
+        }
+      }
+    },
+    "northwind_metadata.CustomerDemographics": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CustomerTypeID": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "CustomerDesc": {
+          "type": "cds.String"
+        },
+        "Customers": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "northwind_metadata.Customers",
+          "keys": []
+        }
+      }
+    },
+    "northwind_metadata.Customers": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CustomerID": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "CompanyName": {
+          "type": "cds.String"
+        },
+        "ContactName": {
+          "type": "cds.String"
+        },
+        "ContactTitle": {
+          "type": "cds.String"
+        },
+        "Address": {
+          "type": "cds.String"
+        },
+        "City": {
+          "type": "cds.String"
+        },
+        "Region": {
+          "type": "cds.String"
+        },
+        "PostalCode": {
+          "type": "cds.String"
+        },
+        "Country": {
+          "type": "cds.String"
+        },
+        "Phone": {
+          "type": "cds.String"
+        },
+        "Fax": {
+          "type": "cds.String"
+        },
+        "Orders": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "northwind_metadata.Orders",
+          "keys": []
+        },
+        "CustomerDemographics": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "northwind_metadata.CustomerDemographics",
+          "keys": []
+        }
+      }
+    },
+    "northwind_metadata.Employees": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "EmployeeID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "LastName": {
+          "type": "cds.String"
+        },
+        "FirstName": {
+          "type": "cds.String"
+        },
+        "Title": {
+          "type": "cds.String"
+        },
+        "TitleOfCourtesy": {
+          "type": "cds.String"
+        },
+        "BirthDate": {
+          "@odata.Precision": 0,
+          "@odata.Type": "Edm.DateTimeOffset",
+          "type": "cds.DateTime"
+        },
+        "HireDate": {
+          "@odata.Precision": 0,
+          "@odata.Type": "Edm.DateTimeOffset",
+          "type": "cds.DateTime"
+        },
+        "Address": {
+          "type": "cds.String"
+        },
+        "City": {
+          "type": "cds.String"
+        },
+        "Region": {
+          "type": "cds.String"
+        },
+        "PostalCode": {
+          "type": "cds.String"
+        },
+        "Country": {
+          "type": "cds.String"
+        },
+        "HomePhone": {
+          "type": "cds.String"
+        },
+        "Extension": {
+          "type": "cds.String"
+        },
+        "Photo": {
+          "type": "cds.LargeBinary"
+        },
+        "Notes": {
+          "type": "cds.String"
+        },
+        "ReportsTo": {
+          "type": "cds.Integer"
+        },
+        "PhotoPath": {
+          "type": "cds.String"
+        },
+        "Employees1": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "northwind_metadata.Employees",
+          "keys": []
+        },
+        "Employee1": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "northwind_metadata.Employees",
+          "keys": []
+        },
+        "Orders": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "northwind_metadata.Orders",
+          "keys": []
+        },
+        "Territories": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "northwind_metadata.Territories",
+          "keys": []
+        }
+      }
+    },
+    "northwind_metadata.Order_Details": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ProductID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "UnitPrice": {
+          "type": "cds.Decimal",
+          "notNull": true
+        },
+        "Quantity": {
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "Discount": {
+          "@odata.Type": "Edm.Single",
+          "type": "cds.Double",
+          "notNull": true
+        },
+        "Order": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "northwind_metadata.Orders",
+          "keys": []
+        },
+        "Product": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "northwind_metadata.Products",
+          "keys": []
+        }
+      }
+    },
+    "northwind_metadata.Orders": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "CustomerID": {
+          "type": "cds.String"
+        },
+        "EmployeeID": {
+          "type": "cds.Integer"
+        },
+        "OrderDate": {
+          "@odata.Precision": 0,
+          "@odata.Type": "Edm.DateTimeOffset",
+          "type": "cds.DateTime"
+        },
+        "RequiredDate": {
+          "@odata.Precision": 0,
+          "@odata.Type": "Edm.DateTimeOffset",
+          "type": "cds.DateTime"
+        },
+        "ShippedDate": {
+          "@odata.Precision": 0,
+          "@odata.Type": "Edm.DateTimeOffset",
+          "type": "cds.DateTime"
+        },
+        "ShipVia": {
+          "type": "cds.Integer"
+        },
+        "Freight": {
+          "type": "cds.Decimal"
+        },
+        "ShipName": {
+          "type": "cds.String"
+        },
+        "ShipAddress": {
+          "type": "cds.String"
+        },
+        "ShipCity": {
+          "type": "cds.String"
+        },
+        "ShipRegion": {
+          "type": "cds.String"
+        },
+        "ShipPostalCode": {
+          "type": "cds.String"
+        },
+        "ShipCountry": {
+          "type": "cds.String"
+        },
+        "Customer": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "northwind_metadata.Customers",
+          "keys": []
+        },
+        "Employee": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "northwind_metadata.Employees",
+          "keys": []
+        },
+        "Order_Details": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "northwind_metadata.Order_Details",
+          "keys": []
+        },
+        "Shipper": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "northwind_metadata.Shippers",
+          "keys": []
+        }
+      }
+    },
+    "northwind_metadata.Products": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "ProductID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ProductName": {
+          "type": "cds.String"
+        },
+        "SupplierID": {
+          "type": "cds.Integer"
+        },
+        "CategoryID": {
+          "type": "cds.Integer"
+        },
+        "QuantityPerUnit": {
+          "type": "cds.String"
+        },
+        "UnitPrice": {
+          "type": "cds.Decimal"
+        },
+        "UnitsInStock": {
+          "type": "cds.Integer"
+        },
+        "UnitsOnOrder": {
+          "type": "cds.Integer"
+        },
+        "ReorderLevel": {
+          "type": "cds.Integer"
+        },
+        "Discontinued": {
+          "type": "cds.Boolean",
+          "notNull": true
+        },
+        "Category": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "northwind_metadata.Categories",
+          "keys": []
+        },
+        "Order_Details": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "northwind_metadata.Order_Details",
+          "keys": []
+        },
+        "Supplier": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "northwind_metadata.Suppliers",
+          "keys": []
+        }
+      }
+    },
+    "northwind_metadata.Regions": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "RegionID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "RegionDescription": {
+          "type": "cds.String"
+        },
+        "Territories": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "northwind_metadata.Territories",
+          "keys": []
+        }
+      }
+    },
+    "northwind_metadata.Shippers": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "ShipperID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "CompanyName": {
+          "type": "cds.String"
+        },
+        "Phone": {
+          "type": "cds.String"
+        },
+        "Orders": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "northwind_metadata.Orders",
+          "keys": []
+        }
+      }
+    },
+    "northwind_metadata.Suppliers": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "SupplierID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "CompanyName": {
+          "type": "cds.String"
+        },
+        "ContactName": {
+          "type": "cds.String"
+        },
+        "ContactTitle": {
+          "type": "cds.String"
+        },
+        "Address": {
+          "type": "cds.String"
+        },
+        "City": {
+          "type": "cds.String"
+        },
+        "Region": {
+          "type": "cds.String"
+        },
+        "PostalCode": {
+          "type": "cds.String"
+        },
+        "Country": {
+          "type": "cds.String"
+        },
+        "Phone": {
+          "type": "cds.String"
+        },
+        "Fax": {
+          "type": "cds.String"
+        },
+        "HomePage": {
+          "type": "cds.String"
+        },
+        "Products": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "northwind_metadata.Products",
+          "keys": []
+        }
+      }
+    },
+    "northwind_metadata.Territories": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "TerritoryID": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "TerritoryDescription": {
+          "type": "cds.String"
+        },
+        "RegionID": {
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "Region": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "northwind_metadata.Regions",
+          "keys": []
+        },
+        "Employees": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "northwind_metadata.Employees",
+          "keys": []
+        }
+      }
+    },
+    "northwind_metadata.Alphabetical_list_of_products": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "ProductID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "SupplierID": {
+          "type": "cds.Integer"
+        },
+        "CategoryID": {
+          "type": "cds.Integer"
+        },
+        "QuantityPerUnit": {
+          "type": "cds.String"
+        },
+        "UnitPrice": {
+          "type": "cds.Decimal"
+        },
+        "UnitsInStock": {
+          "type": "cds.Integer"
+        },
+        "UnitsOnOrder": {
+          "type": "cds.Integer"
+        },
+        "ReorderLevel": {
+          "type": "cds.Integer"
+        },
+        "Discontinued": {
+          "key": true,
+          "type": "cds.Boolean",
+          "notNull": true
+        },
+        "CategoryName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        }
+      }
+    },
+    "northwind_metadata.Category_Sales_for_1997": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CategoryName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "CategorySales": {
+          "type": "cds.Decimal"
+        }
+      }
+    },
+    "northwind_metadata.Current_Product_Lists": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "ProductID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        }
+      }
+    },
+    "northwind_metadata.Customer_and_Suppliers_by_Cities": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "City": {
+          "type": "cds.String"
+        },
+        "CompanyName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "ContactName": {
+          "type": "cds.String"
+        },
+        "Relationship": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        }
+      }
+    },
+    "northwind_metadata.Invoices": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "ShipName": {
+          "type": "cds.String"
+        },
+        "ShipAddress": {
+          "type": "cds.String"
+        },
+        "ShipCity": {
+          "type": "cds.String"
+        },
+        "ShipRegion": {
+          "type": "cds.String"
+        },
+        "ShipPostalCode": {
+          "type": "cds.String"
+        },
+        "ShipCountry": {
+          "type": "cds.String"
+        },
+        "CustomerID": {
+          "type": "cds.String"
+        },
+        "CustomerName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "Address": {
+          "type": "cds.String"
+        },
+        "City": {
+          "type": "cds.String"
+        },
+        "Region": {
+          "type": "cds.String"
+        },
+        "PostalCode": {
+          "type": "cds.String"
+        },
+        "Country": {
+          "type": "cds.String"
+        },
+        "Salesperson": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "OrderDate": {
+          "@odata.Precision": 0,
+          "@odata.Type": "Edm.DateTimeOffset",
+          "type": "cds.DateTime"
+        },
+        "RequiredDate": {
+          "@odata.Precision": 0,
+          "@odata.Type": "Edm.DateTimeOffset",
+          "type": "cds.DateTime"
+        },
+        "ShippedDate": {
+          "@odata.Precision": 0,
+          "@odata.Type": "Edm.DateTimeOffset",
+          "type": "cds.DateTime"
+        },
+        "ShipperName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "ProductID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "UnitPrice": {
+          "key": true,
+          "type": "cds.Decimal",
+          "notNull": true
+        },
+        "Quantity": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "Discount": {
+          "@odata.Type": "Edm.Single",
+          "key": true,
+          "type": "cds.Double",
+          "notNull": true
+        },
+        "ExtendedPrice": {
+          "type": "cds.Decimal"
+        },
+        "Freight": {
+          "type": "cds.Decimal"
+        }
+      }
+    },
+    "northwind_metadata.Order_Details_Extendeds": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ProductID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "UnitPrice": {
+          "key": true,
+          "type": "cds.Decimal",
+          "notNull": true
+        },
+        "Quantity": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "Discount": {
+          "@odata.Type": "Edm.Single",
+          "key": true,
+          "type": "cds.Double",
+          "notNull": true
+        },
+        "ExtendedPrice": {
+          "type": "cds.Decimal"
+        }
+      }
+    },
+    "northwind_metadata.Order_Subtotals": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "Subtotal": {
+          "type": "cds.Decimal"
+        }
+      }
+    },
+    "northwind_metadata.Orders_Qries": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "CustomerID": {
+          "type": "cds.String"
+        },
+        "EmployeeID": {
+          "type": "cds.Integer"
+        },
+        "OrderDate": {
+          "@odata.Precision": 0,
+          "@odata.Type": "Edm.DateTimeOffset",
+          "type": "cds.DateTime"
+        },
+        "RequiredDate": {
+          "@odata.Precision": 0,
+          "@odata.Type": "Edm.DateTimeOffset",
+          "type": "cds.DateTime"
+        },
+        "ShippedDate": {
+          "@odata.Precision": 0,
+          "@odata.Type": "Edm.DateTimeOffset",
+          "type": "cds.DateTime"
+        },
+        "ShipVia": {
+          "type": "cds.Integer"
+        },
+        "Freight": {
+          "type": "cds.Decimal"
+        },
+        "ShipName": {
+          "type": "cds.String"
+        },
+        "ShipAddress": {
+          "type": "cds.String"
+        },
+        "ShipCity": {
+          "type": "cds.String"
+        },
+        "ShipRegion": {
+          "type": "cds.String"
+        },
+        "ShipPostalCode": {
+          "type": "cds.String"
+        },
+        "ShipCountry": {
+          "type": "cds.String"
+        },
+        "CompanyName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "Address": {
+          "type": "cds.String"
+        },
+        "City": {
+          "type": "cds.String"
+        },
+        "Region": {
+          "type": "cds.String"
+        },
+        "PostalCode": {
+          "type": "cds.String"
+        },
+        "Country": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "northwind_metadata.Product_Sales_for_1997": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CategoryName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "ProductSales": {
+          "type": "cds.Decimal"
+        }
+      }
+    },
+    "northwind_metadata.Products_Above_Average_Prices": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "UnitPrice": {
+          "type": "cds.Decimal"
+        }
+      }
+    },
+    "northwind_metadata.Products_by_Categories": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CategoryName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "QuantityPerUnit": {
+          "type": "cds.String"
+        },
+        "UnitsInStock": {
+          "type": "cds.Integer"
+        },
+        "Discontinued": {
+          "key": true,
+          "type": "cds.Boolean",
+          "notNull": true
+        }
+      }
+    },
+    "northwind_metadata.Sales_by_Categories": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CategoryID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "CategoryName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "ProductName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "ProductSales": {
+          "type": "cds.Decimal"
+        }
+      }
+    },
+    "northwind_metadata.Sales_Totals_by_Amounts": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "SaleAmount": {
+          "type": "cds.Decimal"
+        },
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "CompanyName": {
+          "key": true,
+          "type": "cds.String",
+          "notNull": true
+        },
+        "ShippedDate": {
+          "@odata.Precision": 0,
+          "@odata.Type": "Edm.DateTimeOffset",
+          "type": "cds.DateTime"
+        }
+      }
+    },
+    "northwind_metadata.Summary_of_Sales_by_Quarters": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "ShippedDate": {
+          "@odata.Precision": 0,
+          "@odata.Type": "Edm.DateTimeOffset",
+          "type": "cds.DateTime"
+        },
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "Subtotal": {
+          "type": "cds.Decimal"
+        }
+      }
+    },
+    "northwind_metadata.Summary_of_Sales_by_Years": {
+      "kind": "entity",
+      "@cds.external": true,
+      "@cds.persistence.skip": true,
+      "elements": {
+        "ShippedDate": {
+          "@odata.Precision": 0,
+          "@odata.Type": "Edm.DateTimeOffset",
+          "type": "cds.DateTime"
+        },
+        "OrderID": {
+          "key": true,
+          "type": "cds.Integer",
+          "notNull": true
+        },
+        "Subtotal": {
+          "type": "cds.Decimal"
+        }
+      }
+    },
+    "Language": {
+      "kind": "type",
+      "@title": "{i18n>Language}",
+      "@description": "{i18n>LanguageCode.Description}",
+      "type": "cds.Association",
+      "target": "sap.common.Languages",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "Currency": {
+      "kind": "type",
+      "@title": "{i18n>Currency}",
+      "@description": "{i18n>CurrencyCode.Description}",
+      "type": "cds.Association",
+      "target": "sap.common.Currencies",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "Country": {
+      "kind": "type",
+      "@title": "{i18n>Country}",
+      "@description": "{i18n>CountryCode.Description}",
+      "type": "cds.Association",
+      "target": "sap.common.Countries",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "Timezone": {
+      "kind": "type",
+      "type": "cds.Association",
+      "target": "sap.common.Timezones",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "sap.common": {
+      "kind": "context"
+    },
+    "sap.common.Locale": {
+      "kind": "type",
+      "@title": "{i18n>LanguageCode}",
+      "type": "cds.String",
+      "length": 14
+    },
+    "sap.common.Languages": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@Common.Text": {
+            "=": "name"
+          },
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Languages.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Languages.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.Countries": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>CountryCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Countries.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Countries.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.Currencies": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>CurrencyCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "symbol": {
+          "@title": "{i18n>CurrencySymbol}",
+          "type": "cds.String",
+          "length": 5
+        },
+        "minorUnit": {
+          "@title": "{i18n>CurrencyMinorUnit}",
+          "type": "cds.Int16"
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Currencies.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Currencies.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.Timezones": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>TimeZoneCode}",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Timezones.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Timezones.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.CodeList": {
+      "kind": "aspect",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        }
+      }
+    },
+    "sap.common.TextsAspect": {
+      "kind": "aspect",
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        }
+      }
+    },
+    "sap.common.FlowHistory": {
+      "kind": "aspect",
+      "@cds.persistence.skip": "if-unused",
+      "elements": {
+        "transitions_": {
+          "@odata.draft.enabled": false,
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "targetAspect": {
+            "elements": {
+              "timestamp": {
+                "@cds.on.insert": {
+                  "=": "$now"
+                },
+                "@UI.HiddenFilter": true,
+                "@UI.ExcludeFromNavigationContext": true,
+                "@Core.Immutable": true,
+                "@title": "{i18n>CreatedAt}",
+                "@readonly": true,
+                "key": true,
+                "type": {
+                  "ref": [
+                    "managed",
+                    "createdAt"
+                  ]
+                }
+              },
+              "user": {
+                "@cds.on.insert": {
+                  "=": "$user"
+                },
+                "@UI.HiddenFilter": true,
+                "@UI.ExcludeFromNavigationContext": true,
+                "@Core.Immutable": true,
+                "@title": "{i18n>CreatedBy}",
+                "@readonly": true,
+                "@description": "{i18n>UserID.Description}",
+                "type": {
+                  "ref": [
+                    "managed",
+                    "createdBy"
+                  ]
+                },
+                "length": 255
+              },
+              "status": {
+                "type": "cds.String"
+              },
+              "comment": {
+                "type": "cds.String"
+              }
+            }
+          }
+        }
+      }
+    },
+    "cuid": {
+      "kind": "aspect",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        }
+      }
+    },
+    "managed": {
+      "kind": "aspect",
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        }
+      }
+    },
+    "temporal": {
+      "kind": "aspect",
+      "elements": {
+        "validFrom": {
+          "@cds.valid.from": true,
+          "type": "cds.Timestamp"
+        },
+        "validTo": {
+          "@cds.valid.to": true,
+          "type": "cds.Timestamp"
+        }
+      }
+    },
+    "User": {
+      "kind": "type",
+      "@title": "{i18n>UserID}",
+      "@description": "{i18n>UserID.Description}",
+      "type": "cds.String",
+      "length": 255
+    },
+    "sap.common.Languages.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@Common.Text": {
+            "=": "name"
+          },
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        }
+      }
+    },
+    "sap.common.Countries.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>CountryCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        }
+      }
+    },
+    "sap.common.Currencies.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>CurrencyCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        }
+      }
+    },
+    "sap.common.Timezones.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>TimeZoneCode}",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v6.9.0",
+    "compilerVersion": "6.9.0",
+    "compilerCsnFlavor": "inferred",
+    "flavor": "inferred"
+  },
+  "$version": "2.0"
+}
